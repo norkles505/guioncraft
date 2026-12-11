@@ -1,0 +1,34 @@
+[package]
+name = "guioncraft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "GuionCraft: editor liviano de guiones"
+
+[lints]
+workspace = true
+
+[dependencies]
+egui = { workspace = true }
+serde_json = { workspace = true }
+# Para leer los caminos de los iconos SVG (ver iconos.rs).
+kurbo = { workspace = true }
+# Ventanas nativas de abrir/guardar archivo.
+rfd = "0.15"
+# Conexion con el agente de la PC para mandar el guion al celular.
+tungstenite = "0.26"
+# Para leer el .ico y usarlo como icono de la ventana y de la barra de tareas.
+image = { version = "0.25", default-features = false, features = ["ico", "png", "jpeg", "gif", "webp"] }
+# Para pedir a YouTube el titulo y la miniatura de los videos de las notas (con el TLS de Windows).
+minreq = { version = "2", default-features = false, features = ["https-native"] }
+# Para leer la imagen copiada en el portapapeles de Windows y pegarla en una nota.
+arboard = "3"
+# Para guardar las imagenes de las notas dentro del archivo .guion (que es de texto).
+base64 = "0.22"
+# Con "glow" (OpenGL) en vez de "wgpu": mas liviano y compila mas rapido.
+eframe = { workspace = true, features = ["default_fonts", "glow", "clipboard", "links", "wayland", "x11"] }
+
+[build-dependencies]
+# Pone el icono dentro del .exe en Windows (ver build.rs).
+winresource = "0.1"

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "guioncraft-mcp"
+version = "0.1.0"
+description = "Servidor MCP de GuionCraft: deja que una IA lea el guion abierto y sus notas"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2"]
+
+[project.scripts]
+guioncraft-mcp = "guioncraft_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/guioncraft_mcp"]

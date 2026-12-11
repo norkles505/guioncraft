@@ -1,0 +1,35 @@
+# Compilación de Rust
+/target/
+/dist/
+
+# Python (servidor MCP)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+/mcp/build/
+/mcp/dist/
+
+# Registros y salidas de depuración de la raíz
+*.log
+/*.txt
+
+# Copias de seguridad
+respaldo/
+respaldos/
+*.antes-*
+*.bak
+
+# Guiones personales
+*.guion
+
+# Claves y configuración local
+.env
+.env.*
+.vscode/
+
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
